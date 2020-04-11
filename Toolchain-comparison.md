@@ -1,3 +1,5 @@
+**This was created for the upstream wiki; but it needs formatting and links, spell-check, slimming, restructuring and so on.**
+
 ## What a toolchain for Xbox is
 
 The original Xbox is basically an x86 based "legacy free PC". As operating-system, it runs a modified version of the Windows kernel.
