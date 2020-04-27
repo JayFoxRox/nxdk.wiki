@@ -1,4 +1,5 @@
 **This was created for the upstream wiki; but it needs formatting and links, spell-check, slimming, restructuring and so on.**
+**Some features are not finished yet either; this article is sort-of talking about the near future of nxdk.**
 
 ## What a toolchain for Xbox is
 
@@ -256,7 +257,7 @@ This will ensure that you can benefit from improvements in the future.
 The amount of required work is probably minimal.
 
 
-## API comparison
+## Feature comparison
 
 *We will ignore OpenXDK because it was very incomplete.*
 
@@ -348,18 +349,15 @@ For portability, we recommend application developers to implement subsets of the
 ### Audio
 
 The Microsoft XDK provides an Xbox specific variant of DirectSound and XAudio. DirectSound is normally part of DirectX.
-DirectSound on Xbox is very suitable for the hardware, and extensions and tools have been added to control the APU.
-The AC97 hardware is mostly unused with the official XDK.
+DirectSound on Xbox is very suitable for the hardware, and extensions and tools have been added to control the hardware audio mixer (APU).
 
-nxdk currently has poor audio support.
-For most homebrew applications the support is usually still "good enough".
+nxdk currently has good 2D audio support; the recommended API is SDL Audio. For most homebrew applications the support is "good enough". 3D audio or effects can be mixed in software using OpenAL-soft (provided with nxdk); however, this is very CPU intense.
 
-The reason for poor support is that there is currently no driver for the APU hardware.
+There is currently no driver for the APU hardware audio mixer to offload work from the CPU.
 In the future there might be an OpenAL driver with various Xbox extensions, to expose the APU.
-
-We recommend to use SDL Audio as abstraction over the driver.
-SDL audio currently uses OpenXDK XAudio to drive the AC97 hardware.
 Unfortunately, this means that all audio computations will be done in software.
+
+There is currently no Dolby 5.1 support, so all nxdk audio output is currently stereo.
 
 
 ### Input
@@ -388,9 +386,25 @@ The traffic is typically encrypted, but it's limited to IPSec (using Layer 2) or
 
 There isn't much known about System-Link APIs, but it defaults to reliable UDP traffic.
 
-nxdk uses lwip. lwip provides BSD sockets and other APIs.
-lwip also comes with DHCP support and autoip which can do address negotiation in different topologies.
-There is also support for IPv6.
+nxdk uses lwip. lwip provides BSD sockets and other APIs. nxdk also features a subset of WinSock.
+lwip also comes with DHCP support. There is also support for IPv6.
 
-For System-Link style applications, lwip autoip can be used.
-In the future, there'll probably be a port of enet for reliable UDP traffic (it might already work without modifications).
+For System-Link style applications, lwip AUTOIP ([RFC 3927](https://tools.ietf.org/html/rfc3927) / [link-local addresses](https://en.wikipedia.org/wiki/Link-local_address)) can be used.
+For reliable UDP traffic you can use [enet](https://github.com/lsalzman/enet) (provided with nxdk).
+
+
+### Build system
+
+The Microsoft XDK uses Visual Studio and Visual C++. This restricts the XDK to specific versions of Windows and certain workflows.
+However, integration is generally very good.
+
+nxdk does not prefer any IDE. This also means there's no deep integration.
+We expect the community around certain IDEs to create plugins.
+The standard build-system is based on GNU makefiles. It is very limited but it's "good enough" for most applications.
+nxdk can also be used with CMake. CMake allows more powerful features and better integration with IDEs.
+
+
+### Tools
+
+FIXME: PIX vs nv2a-trace
+FIXME: xboxpy / nxdk-rdt vs XBDM.dll
