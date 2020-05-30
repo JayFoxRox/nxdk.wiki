@@ -230,7 +230,7 @@ Even if nxdk is not your choice of toolchain, you should still respect the peopl
 You might be benefitting from this work, even if you don't realize it (yet).
 
 
-## Which toolchain to pick for new projects
+## Which toolchain to pick for new Xbox projects
 
 If your software *must* use large portions of Microsoft APIs like D3D then the Microsoft XDK is probably your only choice.
 Porting to use other APIs (such as graphics APIs provided by nxdk) might be a lot of work.
@@ -247,7 +247,7 @@ The nxdk community is also very active and can provide a lot of assistence.
 You can usually get help within minutes.
 
 
-## Which toolchain to pick for existing projects
+## Which toolchain to pick for existing Xbox projects
 
 If your source-code is already working fine with the Microsoft XDK then we recommend to stick to that.
 It would only be a political / legal decision to move to nxdk; it would be appreciated, but it might be a lot of work.
