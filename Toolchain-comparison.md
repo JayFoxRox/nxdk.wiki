@@ -13,11 +13,11 @@ It's important to realize that the operating-system is very slim when compared t
 - It can not access the network. It does not have drivers for that.
 - It can not provide the typical Windows APIs that applications normally use. It does not have code for that.
 
-*(The kernel actually has some drivers for GPU and audio to run the boot animation. However, once the animation finishes, these drivers are unloaded to save memory.)*
+*(The kernel actually has some drivers for GPU and audio to run the boot animation. However, once the animation finishes, these drivers are unloaded to save memory)*
 
 Instead, the operating-system primarily takes care of the video encoder, IDE driver (HDD / DVD) and associated filesystems.
 It also takes care of thread management and other CPU related tasks.
-These kernel also has the necessary code to load a new application XBE.
+The kernel also has the necessary code to load a new application XBE.
 The kernel functions that are exposed to applications, are not what you'd typically expect as an application developer on Windows.
 Instead the kernel only provides lower-level primitives that are typically exposed for interfacing with drivers.
 
